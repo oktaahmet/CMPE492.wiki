@@ -21,7 +21,7 @@ The goal of this project is to implement a payment based workflow execution syst
 | 5 | Mar 9 - Mar 15 | Create/list/load workflow endpoints, server-side validation for node schema and dependencies,  | MS1 |
 | 6 | Mar 16 - Mar 22 | PostgreSQL schema + migrations (jobs, assignments, results, payments),  Store/recover assignments/results/payments in DB, restart-safe processing | MS1 |
 | 7 | Mar 23 - Mar 29 | Midterm demo build, bug fixes, tagged release `v0.5.0-midterm` | MS1 |
-| 8 | Mar 30 - Apr 5 | Quorum finalization edge-case handling, deterministic result signature normalization | **MS1 Due: Mar 30** |
+| 8 | Mar 30 - Apr 5 | Quorum finalization edge-case handling, deterministic result signature normalization | MS2 |
 | 9 | Apr 6 - Apr 12 | Pluggable scheduler interface + FIFO and priority strategies | MS2 |
 | 10 | Apr 13 - Apr 19 | Real time panel to see schedulers in action | MS2 |
 | 11 | Apr 20 - Apr 26 | May be: worker reliability scoring, smarter assignment policies | MS2 |
@@ -30,7 +30,7 @@ The goal of this project is to implement a payment based workflow execution syst
 | 14 | May 11 - May 17 | Unit tests for engine/workflow/payment modules, integration API tests | MS2 |
 | 15 | May 18 - May 24 | Load tests, timeout tuning, bottleneck fixes, final stability patch set | MS2 |
 | 16 | May 25 - May 31 | Final tagged release `v1.0.0-final`, deployment package| MS2 |
-| 17 | Jun 1 - Jun 7 | Final Report, Poster design | **MS2 Due: Jun 11** |
+| 17 | Jun 1 - Jun 7 | Final Report, Poster design | MS2 |
 
 ### Milestones
 - **MS1 - Midterm Report:** March 30, 2026
