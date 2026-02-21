@@ -8,7 +8,7 @@ The goal of this project is to implement a payment based workflow execution syst
 - Provide a browser worker client and monitoring interface.
 - Deliver documented, tested and maintainable software.
 
-## 3. Deliverables and Milestones
+## 3. Weekly Targets
 
 * Note: Weekly targets can change slightly in future.
 
