@@ -3,3 +3,5 @@
 [Requirements](https://github.com/oktaahmet/CMPE492/wiki/Project-Requirements)  
 
 [Use Case Diagram](https://github.com/oktaahmet/CMPE492/wiki/Use-Case-Diagram)
+
+[Class Diagram](https://github.com/oktaahmet/CMPE492/wiki/Class-Diagram)
