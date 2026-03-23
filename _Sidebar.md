@@ -4,6 +4,8 @@
 
 [Use Case Diagram](https://github.com/oktaahmet/CMPE492/wiki/Use-Case-Diagram)
 
+[Activity Diagram](https://github.com/oktaahmet/CMPE492/wiki/Activity-Diagram)
+
 [Class Diagram](https://github.com/oktaahmet/CMPE492/wiki/Class-Diagram)
 
 [Sequence Diagram - Worker Auth/Wallet Verification](https://github.com/oktaahmet/CMPE492/wiki/Sequence-Diagram-%E2%80%90-Worker-Auth-Wallet-Verification)
