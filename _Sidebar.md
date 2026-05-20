@@ -13,3 +13,7 @@
 [Sequence Diagram - Worker Job Execution](https://github.com/oktaahmet/CMPE492/wiki/Sequence-Diagram-%E2%80%90-Worker-Job-Execution)
 
 [Sequence Diagram - System Payment Execution](https://github.com/oktaahmet/CMPE492/wiki/Sequence-Diagram-%E2%80%90-System-Payment-Execution)
+
+[System Manual(https://github.com/oktaahmet/CMPE492/wiki/System-Manual)
+
+[User Manual](https://github.com/oktaahmet/CMPE492/wiki/User-Manual)
