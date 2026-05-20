@@ -546,7 +546,7 @@ Below the Active Workflow panel sits a single button:
 Before clicking, cross-check the affected events' `tx_hash` on a Base
 Sepolia explorer to confirm the transfer did not already settle.
 
-### 10.5 Logs
+### 9.5 Logs
 
 Every action prints its request and response (or error) into the **Logs**
 panel at the bottom of the page. Use **Clear** to reset the log between
