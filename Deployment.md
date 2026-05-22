@@ -13,7 +13,7 @@ Four compose configurations share the same code:
 
 ## 2. Production Deploy
 
-Fallow the steps:
+Follow the steps:
 
 1. **Create the production env file:**
 
@@ -36,13 +36,13 @@ Fallow the steps:
    Full env reference for all other variables (defaults, scheduling, frontend,
    x402): [System Manual §5](System-Manual#5-configuration).
 
-4. **Build and start:**
+3. **Build and start:**
 
    ```bash
    docker compose -f docker-compose.prod.yml up --build -d
    ```
 
-5. **Verify health** (through Caddy on the public host, HTTPS issued
+4. **Verify health** (through Caddy on the public host, HTTPS issued
    automatically by Let's Encrypt on first request):
 
    ```bash
@@ -50,7 +50,7 @@ Fallow the steps:
    curl https://$PUBLIC_HOST/readyz
    ```
 
-6. **Stop:**
+5. **Stop:**
 
    ```bash
    docker compose -f docker-compose.prod.yml down
