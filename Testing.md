@@ -248,7 +248,7 @@ CI runs on every PR and every push to `main` / `master`. Four jobs:
 | ---------------------------- | ------------------------------------------------------------------------ |
 | Backend Go Tests             | `go test ./internal/...` in `scheduler/app`                              |
 | Frontend Unit Tests          | `npm ci && npm test` in `frontend`                                       |
-| Postgres Integration Tests   | Same as §4, against a `postgres:15-alpine` service container             |
+| Postgres Integration Tests   | Against a `postgres:15-alpine` service container             |
 | Docker Playwright E2E        | Brings up dev+e2e compose, runs `cd e2e && npm run workflow`             |
 
 The CI environment uses
