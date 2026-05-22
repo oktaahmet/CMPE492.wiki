@@ -17,3 +17,5 @@
 [System Manual](https://github.com/oktaahmet/CMPE492/wiki/System-Manual)
 
 [User Manual](https://github.com/oktaahmet/CMPE492/wiki/User-Manual)
+
+[Testing](https://github.com/oktaahmet/CMPE492/wiki/Testing)
