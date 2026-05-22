@@ -154,7 +154,7 @@ Defaults apply when a value is missing or invalid.
 | `WORKER_JWT_SECRET`       | HMAC secret for worker JWTs. Random ephemeral if unset (dev only)      |
 | `ADMIN_API_TOKEN`         | Bearer for `/api/admin/*` and the `/admin/` UI. Empty disables admin   |
 
-For production, also set `PUBLIC_HOST` (see §4.7).
+For production, also set `PUBLIC_HOST` (see 4.7).
 
 ### 4.2 x402 / Payments
 
@@ -265,7 +265,7 @@ wires the process in this order:
    `workflows/prime-range-analysis-dag/...`.
 8. `registerRoutes` mounts every HTTP handler.
 
-### 6.3 Job Lifecycle
+### 5.3 Job Lifecycle
 
 1. Wallet `personal_sign` over a server-issued challenge; server returns a
    JWT cached in `localStorage` under `x402.workerAuthSession`.
@@ -485,7 +485,7 @@ URL:
 
 Source: [frontend/public/admin/](https://github.com/oktaahmet/CMPE492/tree/main/frontend/public/admin) — `index.html`,
 `app.js`, `styles.css`. The page talks to the same `/api/admin/*`
-endpoints documented in §8.3.
+endpoints documented in 8.3.
 
 ### 9.1 Admin Authorization
 
