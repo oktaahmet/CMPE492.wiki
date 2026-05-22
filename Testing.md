@@ -5,13 +5,13 @@
                        │
    ┌───────────────────┴───────────────────┐
    │     Load / benchmark (Docker)         │   e2e/load-test.mjs, e2e/benchmark.mjs
-   ├──────────────────────────────────────┤
+   ├───────────────────────────────────────┤
    │     Full E2E (Docker + Playwright)    │   e2e/workflow-e2e.mjs
-   ├──────────────────────────────────────┤
+   ├───────────────────────────────────────┤
    │     Postgres integration              │   scheduler/app/internal/storage/postgres
-   ├──────────────────────────────────────┤
+   ├───────────────────────────────────────┤
    │     HTTP handler smoke                │   scheduler/app/internal/server
-   ├──────────────────────────────────────┤
+   ├───────────────────────────────────────┤
    │     Scheduler unit tests              │   scheduler/app/internal/scheduler
    │     Frontend unit tests               │   frontend/src/lib/__tests__
    └───────────────────────────────────────┘
