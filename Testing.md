@@ -240,7 +240,7 @@ p50/p95, result p50/p95, jobs/sec, and SLA pass/fail.
 `/api/pull` + `/api/result` — useful when isolating scheduler behaviour
 from browser / WASM overhead.
 
-## 9. Continuous integration
+## 8. Continuous integration
 
 CI runs on every PR and every push to `main` / `master`. Four jobs:
 
@@ -258,7 +258,7 @@ The E2E job asserts that **pending payment events** are created; it does
 **not** assert real facilitator settlement. Real x402 settlement should
 still be smoke-tested in a staging environment with funded credentials.
 
-## 10. Local multi-worker helper
+## 9. Local multi-worker helper
 
 For concurrency testing without running the E2E or load-test
 harnesses:
