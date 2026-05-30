@@ -14,6 +14,8 @@
 
 [Sequence Diagram - System Payment Execution](https://github.com/oktaahmet/CMPE492/wiki/Sequence-Diagram-%E2%80%90-System-Payment-Execution)
 
+[Sequence Diagram - Workflow Upload and Activation(Admin)](https://github.com/oktaahmet/CMPE492/wiki/Sequence-Diagram-%E2%80%90-Workflow-Upload-and-Activation(Admin))
+
 [System Manual](https://github.com/oktaahmet/CMPE492/wiki/System-Manual)
 
 [User Manual](https://github.com/oktaahmet/CMPE492/wiki/User-Manual)
