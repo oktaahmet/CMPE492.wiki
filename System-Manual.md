@@ -64,7 +64,7 @@ application/
 
 | Resource | Minimum | Recommended                                                  |
 | -------- | ------- | ------------------------------------------------------------ |
-| CPU      | 2 cores | 4+ cores (`em++` / `g++` builds under load on upload)        |
+| CPU      | 2 cores | 4+ cores (`emcc` / `g++` builds under load on upload)        |
 | RAM      | 4 GB    | 8 GB                                                         |
 | Disk     | 5 GB    | 20 GB (Postgres + uploaded workflows + compiled `.wasm`)     |
 
@@ -276,12 +276,12 @@ wires the process in this order:
 4. For each dependency, fetch the upstream's accepted output — inline if
    small, otherwise paged through `/api/workflow/node-output/chunk` and
    reassembled (string / array / JSON).
-5. Run WASM in a dedicated Web Worker with host imports for. Hard timeout 45 s.
+5. Run WASM in a dedicated Web Worker with host imports for clock, random bytes, and bounded HTTP fetch. Hard timeout 45 s.
 6. Submit `POST /api/result`. Server validates the schema, hashes the
    payload, stores the submission.
-7. When accepted submissions reach `replication_factor`:
-   - `consensus` picks the most common `result_sig` (ties postpone finalization);
-   - `collect_all` keeps every replica's payload for the next reducer node.
+7. Result acceptance depends on the node policy:
+   - `consensus` finalizes when quorum is reached on the server-computed canonical digest of the submitted payload;
+   - `collect_all` waits for every required replica and keeps every payload for the next reducer node.
 8. Engine persists the accepted output, emits one `PaymentEvent` per
    accepted worker, unlocks downstream nodes, and enqueues new jobs.
 
@@ -294,9 +294,9 @@ metadata, and feeds the result through the same finalize path.
 **Background loops:**
 
 - **Payments processor** — every `PAYMENTS_PROCESS_INTERVAL_SECONDS` picks
-  the next `pending`/`retry` event, sets it `processing`, calls the
-  facilitator, writes back `confirmed` (with tx hash) or `retry` (with last
-  error).
+  the next `pending_x402_transfer`/`retry` event, sets it
+  `processing_x402_transfer`, calls the facilitator, writes back `confirmed`
+  (with tx hash) or `retry` (with last error).
 - **Assignment janitor** — every 5 s removes expired
   `(job_id, worker_id)` pairs; the job returns to the queue.
 
@@ -422,10 +422,11 @@ completed-node outputs.
 
 ### 7.4 Rate Limiting
 
-Every external route is wrapped by a per-endpoint-group token-bucket
-limiter ([rate_limiter.go](https://github.com/oktaahmet/CMPE492/blob/main/scheduler/app/internal/server/rate_limiter.go)).
-Buckets are in-process — multi-replica deployments would need a shared
-backend.
+The main application API routes are wrapped by a per-endpoint-group
+token-bucket limiter ([rate_limiter.go](https://github.com/oktaahmet/CMPE492/blob/main/scheduler/app/internal/server/rate_limiter.go)).
+Health checks, Swagger docs, and static file serving are outside these
+application buckets. Buckets are in-process — multi-replica deployments
+would need a shared backend.
 
 | Group      | Endpoints                                                                | Limit       | Burst |
 | ---------- | ------------------------------------------------------------------------ | ----------- | ----- |
@@ -504,7 +505,7 @@ Three file pickers in a single form:
 | C++ files               | One or more `.cpp` node programs                                       |
 | Workflow input files    | Optional `data/` artifacts (max 10 MiB each)                           |
 
-Click **Upload**. The server validates the JSON, runs `em++` (browser
+Click **Upload**. The server validates the JSON, runs `emcc` (browser
 nodes) and `g++` (server nodes) on the uploaded `.cpp` files, and stores
 everything under `workflows/uploaded/<workflow-id>/`. Request and response
 detail stream into the Logs panel at the bottom.
@@ -551,4 +552,3 @@ Sepolia explorer to confirm the transfer did not already settle.
 Every action prints its request and response (or error) into the **Logs**
 panel at the bottom of the page. Use **Clear** to reset the log between
 actions.
-
